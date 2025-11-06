@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+        /* Gentle Medical Healthcare Theme */
+        --background: 200 25% 98%;
+        --foreground: 210 50% 15%;
+
+        --card: 0 0% 100%;
+        --card-foreground: 210 50% 15%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 210 50% 15%;
+
+        --primary: 195 85% 45%;
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 165 75% 50%;
+        --secondary-foreground: 0 0% 100%;
+
+        --muted: 200 20% 92%;
+        --muted-foreground: 210 20% 45%;
+
+        --accent: 195 100% 60%;
+        --accent-foreground: 0 0% 100%;
+
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 210 40% 98%;
+
+        --border: 200 20% 88%;
+        --input: 200 20% 95%;
+        --ring: 195 85% 45%;
+
+    --radius: 1rem;
+
+        /* Gentle Medical Gradients */
+        --gradient-primary: linear-gradient(135deg, hsl(195 85% 45%), hsl(165 75% 50%));
+        --gradient-background: linear-gradient(180deg, hsl(200 25% 98%), hsl(195 30% 99%));
+        --gradient-glow: radial-gradient(circle at 50% 0%, hsl(195 85% 45% / 0.1), transparent 50%);
+
+        /* Gentle Glassmorphism */
+        --glass-background: hsl(0 0% 100% / 0.8);
+        --glass-border: hsl(195 85% 45% / 0.15);
+
+        /* Gentle Animations */
+        --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-spring: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+      body {
+        @apply bg-background text-foreground;
+        background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 25%, #81d4fa 50%, #4fc3f7 75%, #29b6f6 100%);
+        background-size: 400% 400%;
+        animation: gradientShift 20s ease-in-out infinite;
+      }
+
+  /* Gentle gradient shift animation */
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+      /* Gentle glass effect utility */
+      .glass {
+        background: var(--glass-background);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--glass-border);
+      }
+
+  /* Gentle glow effect */
+  .glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  /* Gentle smooth transitions */
+  .smooth {
+    transition: var(--transition-smooth);
+  }
+}
